@@ -137,7 +137,11 @@ pub fn open_window(cx: &mut App) {
         window.activate_window();
         cx.new(TodayView::new)
     });
-    if let Err(e) = opened {
-        eprintln!("today window: {e:#}");
-    }
+    // (the window layer hands back a task: a window it could not make is logged, not swallowed)
+    cx.spawn(async move |cx| {
+        if let Err(e) = opened.await {
+            cx.update(|_| eprintln!("today window: {e:#}"));
+        }
+    })
+    .detach();
 }
