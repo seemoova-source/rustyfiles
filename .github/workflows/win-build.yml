@@ -87,6 +87,22 @@ jobs:
           Run '--settings=about' 25 'shot-about.png'
           Run '--settings=appearance' 25 'shot-appearance.png'
           Run $zip 30 'shot-archive.png'
+          # the theme gallery itself: the Appearance page, then a click on the first card (themes and colours)
+          $sig = @"
+          using System;using System.Runtime.InteropServices;
+          public class M { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+          [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint dx,uint dy,uint d,int e); }
+          "@
+          Add-Type $sig
+          $p3 = Start-Process -FilePath 'publish\Dar.exe' -ArgumentList '--settings=appearance' -PassThru
+          Start-Sleep -Seconds 22
+          [M]::SetCursorPos(270, 190) | Out-Null
+          Start-Sleep -Milliseconds 400
+          [M]::mouse_event(0x02,0,0,0,0); [M]::mouse_event(0x04,0,0,0,0)
+          Start-Sleep -Seconds 4
+          Shot 'shot-themes.png'
+          Stop-Process -Id $p3.Id -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 4
           # the same program with one of the shipped themes chosen
           $cfg2 = Join-Path $env:RUNNER_TEMP 'cfg-ruby'
           New-Item -ItemType Directory $cfg2 -Force | Out-Null
