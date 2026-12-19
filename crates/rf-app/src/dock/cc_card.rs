@@ -35,7 +35,7 @@ pub(crate) fn card(p: &Palette, s: &Settings, live: bool) -> Div {
             .px_2p5()
             .gap_1p5()
             .items_center()
-            .rounded(crate::theme::RADIUS_SM)
+            .rounded(crate::theme::radius_sm())
             .border_1()
             .border_color(if shown { accent } else { border })
             .bg(hover)

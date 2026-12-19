@@ -470,7 +470,7 @@ fn tool_button(id: &'static str, icon: L, tip: SharedString, enabled: bool, p: &
         .flex()
         .items_center()
         .justify_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .when(enabled, |d| d.hover(|s| s.bg(p.hover)).active(|s| s.bg(p.pressed)))
         .when(!enabled, |d| d.opacity(0.4))
         .child(Icon::new(icon).size(px(15.)))

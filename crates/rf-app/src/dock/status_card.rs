@@ -61,14 +61,14 @@ struct RowDrag {
 impl Render for RowDrag {
     fn render(&mut self, window: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::for_window(window);
-        div().px_3().py_1p5().rounded(crate::theme::RADIUS).bg(p.card_bg).border_1().border_color(p.accent).text_sm().text_color(p.text).shadow_md().child(self.title.clone())
+        div().px_3().py_1p5().rounded(crate::theme::radius()).bg(p.card_bg).border_1().border_color(p.accent).text_sm().text_color(p.text).shadow_md().child(self.title.clone())
     }
 }
 
 /// A small square button with an arrow; `run` is `None` at the end of the list (drawn faint, nothing to click) and while the Dock is off.
 fn arrow(id: SharedString, p: &Palette, icon: L, tip: &'static str, run: Option<Box<dyn Fn(&mut App)>>) -> AnyElement {
     let pressed = p.pressed;
-    let base = div().id(id).size(px(28.)).flex().items_center().justify_center().rounded(crate::theme::RADIUS_SM).child(Icon::new(icon).size(px(14.)).text_color(p.text));
+    let base = div().id(id).size(px(28.)).flex().items_center().justify_center().rounded(crate::theme::radius_sm()).child(Icon::new(icon).size(px(14.)).text_color(p.text));
     match run {
         Some(run) => base
             .cursor_pointer()

@@ -1031,7 +1031,7 @@ fn action(id: impl Into<ElementId>, p: &Palette, label: impl Into<SharedString>,
         .items_center()
         .justify_center()
         .whitespace_nowrap()
-        .rounded(crate::theme::RADIUS_SM)
+        .rounded(crate::theme::radius_sm())
         .border_1()
         .text_sm()
         .cursor_pointer()
@@ -1085,7 +1085,7 @@ pub(crate) fn maker_badge(p: &Palette, maker: addons::Maker, author: Option<&str
 
 /// A store card's frame: it takes the width the grid gives it and the height of the tallest in its row.
 pub(crate) fn tile(p: &Palette) -> Div {
-    v_flex().flex_1().min_w_0().gap_3().p_4().rounded(crate::theme::RADIUS).bg(p.hover).border_1().border_color(p.border)
+    v_flex().flex_1().min_w_0().gap_3().p_4().rounded(crate::theme::radius()).bg(p.hover).border_1().border_color(p.border)
 }
 
 /// Cards in rows of `cols` of equal width. A row that is not full gets empty places, so the last card keeps the width of the others.
@@ -1136,7 +1136,7 @@ pub(crate) fn notice(p: &Palette, icon: L, title: &str, body: Option<&str>, cont
         .gap_2()
         .px_4()
         .py_6()
-        .rounded(crate::theme::RADIUS)
+        .rounded(crate::theme::radius())
         .border_1()
         .border_color(p.border)
         .child(Icon::new(icon).size(px(24.)).text_color(p.text_tertiary))
@@ -1177,14 +1177,14 @@ fn addon_row(info: &AddonInfo, p: &Palette, cx: &mut App) -> AnyElement {
     }
     // the add-on's own logo when it has come (the web, or the copy kept for no connection), else our symbol for it
     let mark: AnyElement = match logo(info, cx) {
-        Some(l) => img(l).flex_shrink_0().size(px(36.)).rounded(crate::theme::RADIUS_SM).into_any_element(),
+        Some(l) => img(l).flex_shrink_0().size(px(36.)).rounded(crate::theme::radius_sm()).into_any_element(),
         None => div()
             .flex_shrink_0()
             .size(px(36.))
             .flex()
             .items_center()
             .justify_center()
-            .rounded(crate::theme::RADIUS_SM)
+            .rounded(crate::theme::radius_sm())
             .bg(p.accent.opacity(0.14))
             .child(Icon::new(symbol(&id)).size(px(18.)).text_color(p.accent))
             .into_any_element(),
@@ -1207,7 +1207,7 @@ fn addon_row(info: &AddonInfo, p: &Palette, cx: &mut App) -> AnyElement {
         .items_center()
         .cursor_pointer()
         .tab_index(0)
-        .rounded(crate::theme::RADIUS_SM)
+        .rounded(crate::theme::radius_sm())
         .border_1()
         .border_color(gpui_kit::transparent_black())
         .focus_visible(move |s| s.border_color(ring))
@@ -1256,7 +1256,7 @@ fn addon_row(info: &AddonInfo, p: &Palette, cx: &mut App) -> AnyElement {
 
     let mut frame = v_flex()
         .w_full()
-        .rounded(crate::theme::RADIUS)
+        .rounded(crate::theme::radius())
         .bg(p.hover)
         .border_1()
         .border_color(if open { p.accent.opacity(0.5) } else { p.border })
@@ -1403,7 +1403,7 @@ fn addon_row(info: &AddonInfo, p: &Palette, cx: &mut App) -> AnyElement {
         .enumerate()
         .filter_map(|(n, url)| {
             let known = state(cx).shots.contains_key(url);
-            let frame = div().flex_shrink_0().h(px(SHOT_H)).rounded(crate::theme::RADIUS_SM).border_1().border_color(p.border).overflow_hidden();
+            let frame = div().flex_shrink_0().h(px(SHOT_H)).rounded(crate::theme::radius_sm()).border_1().border_color(p.border).overflow_hidden();
             match shot(url, cx) {
                 Some((picture, ratio)) => {
                     let url = url.clone();
@@ -1449,7 +1449,7 @@ fn theme_card(info: &ThemeInfo, p: &Palette, cx: &mut App) -> AnyElement {
     let strip = h_flex()
         .w_full()
         .h(px(52.))
-        .rounded(crate::theme::RADIUS_SM)
+        .rounded(crate::theme::radius_sm())
         .border_1()
         .border_color(p.border)
         .overflow_hidden()
@@ -1614,7 +1614,7 @@ fn theme_toolbar(p: &Palette, search: Option<&Entity<InputState>>, filter: Theme
                 .px_2()
                 .gap_1()
                 .items_center()
-                .rounded(crate::theme::RADIUS_SM)
+                .rounded(crate::theme::radius_sm())
                 .bg(p.hover)
                 .border_1()
                 .border_color(p.border)
@@ -1818,7 +1818,7 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
                         .px_2()
                         .gap_1()
                         .items_center()
-                        .rounded(crate::theme::RADIUS_SM)
+                        .rounded(crate::theme::radius_sm())
                         .bg(p.hover)
                         .border_1()
                         .border_color(p.border)

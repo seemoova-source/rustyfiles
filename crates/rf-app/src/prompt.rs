@@ -596,7 +596,7 @@ impl DialogView {
             .flex()
             .items_center()
             .justify_center()
-            .rounded(theme::RADIUS_SM)
+            .rounded(theme::radius_sm())
             .border_1()
             .border_color(p.border)
             .bg(p.hover)
@@ -673,7 +673,7 @@ impl DialogView {
 impl DialogView {
     /// The check boxes, in a list that scrolls past ten rows.
     fn check_list(&self, p: &Palette, cx: &mut Context<Self>) -> AnyElement {
-        let mut list = v_flex().id("dlg-checks").max_h(px(300.)).overflow_y_scroll().rounded(theme::RADIUS_SM).border_1().border_color(p.border).bg(p.content_bg);
+        let mut list = v_flex().id("dlg-checks").max_h(px(300.)).overflow_y_scroll().rounded(theme::radius_sm()).border_1().border_color(p.border).bg(p.content_bg);
         for (i, c) in self.checks.iter().enumerate() {
             let on = c.on.get();
             let cell = c.on.clone();
@@ -739,7 +739,7 @@ impl Render for DialogView {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .text_sm()
                     .cursor_pointer()
                     .bg(bg)
@@ -849,7 +849,7 @@ impl Render for DialogView {
                     .w(px(if self.rich.is_some() { RICH_W } else { PLAIN_W }))
                     // in a small window the body scrolls and the buttons stay in sight
                     .when(held, |d| d.max_h(window.viewport_size().height - px(24.)))
-                    .when(!windowed, |d| d.rounded(theme::RADIUS).bg(p.card_bg).border_1().border_color(p.border).shadow_lg())
+                    .when(!windowed, |d| d.rounded(theme::radius()).bg(p.card_bg).border_1().border_color(p.border).shadow_lg())
                     // a window of its own: its material is its surface (glass or a chosen Mica or Acrylic, each with the
                     // popups' wash over it; Solid as the plain card), and it is as tall as this card (issue 3660)
                     .when(windowed, |d| {
@@ -895,7 +895,7 @@ pub(crate) fn segmented(id: impl Into<SharedString>, options: &[SharedString], s
     let id: SharedString = id.into();
     let pick = Rc::new(pick);
     let (hover, pressed) = (p.dialog_button_hover(), p.dialog_button_pressed());
-    let mut seg = h_flex().p(px(2.)).gap(px(2.)).rounded(theme::RADIUS_SM).bg(p.content_bg).border_1().border_color(p.border);
+    let mut seg = h_flex().p(px(2.)).gap(px(2.)).rounded(theme::radius_sm()).bg(p.content_bg).border_1().border_color(p.border);
     for (oi, o) in options.iter().enumerate() {
         let on = oi == selected;
         let pick = pick.clone();
@@ -963,7 +963,7 @@ pub(crate) fn text_box(i: &Entity<InputState>, masked: bool, suffix: Option<AnyE
         .px_2()
         .flex()
         .items_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .bg(p.content_bg)
         .border_1()
         .border_color(border)
@@ -975,7 +975,7 @@ pub(crate) fn textarea_box(i: &Entity<TextareaState>, border: Hsla, p: &Palette)
     div()
         .px_2()
         .py_2()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .bg(p.content_bg)
         .border_1()
         .border_color(border)
@@ -1013,7 +1013,7 @@ fn rich_body(title: &SharedString, message: Option<SharedString>, r: &Rich, p: &
                         .items_center()
                         .px_3()
                         .py_2()
-                        .rounded(theme::RADIUS_SM)
+                        .rounded(theme::radius_sm())
                         .bg(p.hover)
                         .child(Icon::new(icon).size(px(28.)).flex_shrink_0().text_color(p.accent))
                         .child(

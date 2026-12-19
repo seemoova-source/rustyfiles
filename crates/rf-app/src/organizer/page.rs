@@ -20,7 +20,7 @@ fn small_button(id: (&'static str, usize), icon: L, tip: &'static str, p: &Palet
         .flex()
         .items_center()
         .justify_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .border_1()
         .border_color(p.border)
         .bg(p.hover)

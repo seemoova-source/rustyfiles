@@ -123,7 +123,7 @@ pub fn row(
                         .px_2()
                         .flex()
                         .items_center()
-                        .rounded(theme::RADIUS_SM)
+                        .rounded(theme::radius_sm())
                         .bg(p.content_bg)
                         .border_1()
                         .border_color(if state.message.is_some() { p.danger } else if focused { p.accent } else { p.border })

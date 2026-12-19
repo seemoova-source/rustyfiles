@@ -61,7 +61,7 @@ impl Render for Names {
             .w_full()
             .h(px(180.))
             .p_2()
-            .rounded(theme::RADIUS_SM)
+            .rounded(theme::radius_sm())
             .bg(p.content_bg)
             .border_1()
             .border_color(if focused { p.accent } else { p.border })

@@ -255,7 +255,7 @@ impl StartView {
             .top(px(y))
             .w(px(w))
             .p(px(FOLDER_PAD))
-            .rounded(theme::RADIUS)
+            .rounded(theme::radius())
             .bg(fill)
             .border_1()
             .border_color(border)

@@ -332,7 +332,7 @@ pub(crate) fn found_mark<E: Styled + ParentElement>(title: &str, p: &Palette, ro
     };
     // the wash over the row (not its own background: the rows under it keep theirs): steady with animations off, else pulsing; one
     // animation per pick, so a pick made while another runs starts the pulse over
-    let wash = div().absolute().inset_0().rounded(theme::RADIUS);
+    let wash = div().absolute().inset_0().rounded(theme::radius());
     let wash = if crate::settings::animations() {
         let accent = p.accent;
         wash.with_animation(
@@ -347,7 +347,7 @@ pub(crate) fn found_mark<E: Styled + ParentElement>(title: &str, p: &Palette, ro
     } else {
         wash.bg(p.accent.opacity(FIND_PEAK)).into_any_element()
     };
-    row.relative().rounded(theme::RADIUS).child(wash).child(
+    row.relative().rounded(theme::radius()).child(wash).child(
         canvas(
             |_, _, _| (),
             |bounds, _, window, _| {
@@ -850,7 +850,7 @@ pub(crate) fn button(id: impl Into<ElementId>, p: &Palette, label: impl Into<Sha
         .px_4()
         .flex()
         .items_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .bg(p.hover)
         .border_1()
         .border_color(p.border)
@@ -882,7 +882,7 @@ fn icon_button(id: impl Into<ElementId>, p: &Palette, icon: L, tip: impl Into<Sh
             .bg(crate::liquid::dropdown_fill(dark, false))
             .hover(move |s| s.bg(crate::liquid::dropdown_fill(dark, true)))
     } else {
-        base.rounded(theme::RADIUS_SM)
+        base.rounded(theme::radius_sm())
             .bg(p.hover)
             .border_1()
             .border_color(p.border)
@@ -958,7 +958,7 @@ pub(crate) fn card_body_marked(p: &Palette, icon: L, title: SharedString, experi
 
 pub(crate) fn shell(p: &Palette) -> Div {
     // (a hologram: every card floats over the black with a soft gold light under it)
-    let mut d = v_flex().w_full().rounded(theme::RADIUS).bg(p.card_bg).border_1().border_color(p.border);
+    let mut d = v_flex().w_full().rounded(theme::radius()).bg(p.card_bg).border_1().border_color(p.border);
     // (one soft light under the panel, not a second border: gold text on gold was unreadable)
     d.style().box_shadow = Some(vec![BoxShadow::new(px(0.), px(10.), Hsla { a: 0.10, ..p.accent }).blur_radius(px(26.))]);
     d
@@ -1088,7 +1088,7 @@ fn expander(key: &'static str, p: &Palette, icon: L, title: &str, desc: Option<&
         .flex()
         .items_center()
         .justify_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .child(Icon::new(if open { L::ChevronUp } else { L::ChevronDown }).size(px(14.)));
     // The whole header opens and closes the card, as Windows 11's own Settings do (issue 392: only the small arrow did). A control
     // in the header (a switch, a list) keeps its press to itself, or using it would also open or close the card.
@@ -1096,7 +1096,7 @@ fn expander(key: &'static str, p: &Palette, icon: L, title: &str, desc: Option<&
     let header_control = h_flex().gap_2().items_center().children(control).child(chevron).into_any_element();
     let body = div()
         .id(SharedString::from(format!("exp-head-{key}")))
-        .rounded(theme::RADIUS)
+        .rounded(theme::radius())
         .cursor_pointer()
         .hover(|s| s.bg(p.pressed))
         .on_click(move |_, window, cx| {
@@ -1277,7 +1277,7 @@ pub fn render(p: &Palette, window: &mut Window, cx: &mut App, lens_owner: bool, 
                 .px_2()
                 .gap_1()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .bg(p.hover)
                 .border_1()
                 .border_color(p.border)
@@ -1304,7 +1304,7 @@ pub fn render(p: &Palette, window: &mut Window, cx: &mut App, lens_owner: bool, 
                 .gap_3()
                 .items_center()
                 .relative()
-                .rounded(if lens { crate::glass::row_radius(36.) } else { theme::RADIUS_SM })
+                .rounded(if lens { crate::glass::row_radius(36.) } else { theme::radius_sm() })
                 .text_sm()
                 .when(on && !lens, |d| d.bg(p.selection).child(theme::selection_pill(p)))
                 .when(on && lens && crate::glass::lens_phase(crate::look::window::hwnd_of(window), crate::glass::SLOT_SETTINGS) != crate::glass::LensPhase::Rest, |d| {
@@ -1979,7 +1979,7 @@ fn run_mode_card(p: &Palette, s: &Settings) -> AnyElement {
             .id(id)
             .px_3()
             .py_2p5()
-            .rounded(theme::RADIUS)
+            .rounded(theme::radius())
             .border_1()
             .border_color(if selected { pp.accent } else { pp.border })
             .when(selected, |d| d.bg(pp.accent.opacity(0.14)))
@@ -2629,7 +2629,7 @@ fn hidden_drives_card(p: &Palette, s: &Settings) -> AnyElement {
                 .px_2p5()
                 .gap_1p5()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .border_1()
                 .border_color(if off { p.accent } else { p.border })
                 .bg(p.hover)
@@ -2679,7 +2679,7 @@ fn more_hidden_row(p: &Palette, bar_hidden: &[String]) -> AnyElement {
                 .px_2p5()
                 .gap_1p5()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .border_1()
                 .border_color(if off { p.accent } else { p.border })
                 .bg(p.hover)
@@ -2731,7 +2731,7 @@ fn hidden_commands_card(p: &Palette, s: &Settings) -> AnyElement {
                 .px_2p5()
                 .gap_1p5()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .border_1()
                 .border_color(if off { p.accent } else { p.border })
                 .bg(p.hover)
@@ -2776,7 +2776,7 @@ fn hidden_places_card(p: &Palette, s: &Settings) -> AnyElement {
                 .px_2p5()
                 .gap_1p5()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .border_1()
                 .border_color(p.accent)
                 .bg(p.hover)
@@ -2819,7 +2819,7 @@ fn accent_card(p: &Palette, s: &Settings) -> AnyElement {
             .px_3()
             .flex()
             .items_center()
-            .rounded(theme::RADIUS_SM)
+            .rounded(theme::radius_sm())
             .border_1()
             .border_color(if on { p.accent } else { p.border })
             .bg(p.hover)
@@ -3442,6 +3442,24 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         (ag(AppearanceGroup::Theme), card(
             p,
             L::SunMoon,
+            "شكل الحواف",
+            Some("استدارة اللوحات والكروت والتابات: حاد، مقوّس، مستدير، أو دائري."),
+            dropdown(
+                "corner-shape",
+                p,
+                s.corner_shape,
+                vec![
+                    (crate::settings::CornerShape::Sharp, "حاد".to_string()),
+                    (crate::settings::CornerShape::Curved, "مقوّس".to_string()),
+                    (crate::settings::CornerShape::Rounded, "مستدير".to_string()),
+                    (crate::settings::CornerShape::Round, "دائري".to_string()),
+                ],
+                |s, v| s.corner_shape = v,
+            ),
+        )),
+        (ag(AppearanceGroup::Theme), card(
+            p,
+            L::SunMoon,
             t!("Tema"),
             None,
             dropdown(
@@ -3817,7 +3835,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                     .gap_1()
                     .items_center()
                     .p_1()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .border_1()
                     .border_color(if selected { pp.accent } else { transparent_black() })
                     .hover(|s| s.bg(pp.pressed))
@@ -3825,7 +3843,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                         div()
                             .w_full()
                             .h(px(44.))
-                            .rounded(theme::RADIUS_SM)
+                            .rounded(theme::radius_sm())
                             .border_1()
                             .border_color(pp.border)
                             .when_some(color, |d, c| d.bg(hsla_alpha(c, 0.55)))
@@ -5208,7 +5226,7 @@ fn files(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                     .py_2()
                     .gap_2()
                     .items_center()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .bg(hsla_alpha(0xFCE100, 0.12))
                     .child(Icon::new(L::CircleAlert).size(px(14.)).text_color(rgb(0xFCE100)))
                     // (wrapped: a longer language ran out of the box, issue 283)
@@ -5332,7 +5350,7 @@ fn shortcut_grid(p: &Palette, entries: Vec<(&'static str, &'static str, String)>
                 .w(px(380.))
                 .h(px(32.))
                 .px_2()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .justify_between()
                 .items_center()
                 .text_sm()
@@ -5375,7 +5393,7 @@ fn shortcut_grid(p: &Palette, entries: Vec<(&'static str, &'static str, String)>
                                 div()
                                     .id(("kb-reset", i))
                                     .px_1()
-                                    .rounded(theme::RADIUS_SM)
+                                    .rounded(theme::radius_sm())
                                     .text_xs()
                                     .text_color(p.text_secondary)
                                     .hover(|s| s.bg(p.pressed))
@@ -5899,7 +5917,7 @@ fn menu_button(id: &'static str, p: &Palette, label: impl Into<SharedString>, it
         .flex()
         .items_center()
         .gap_2()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .bg(p.hover)
         .border_1()
         .border_color(p.border)
@@ -7462,7 +7480,7 @@ fn index_exclusions(p: &Palette, s: &Settings) -> AnyElement {
                     div()
                         .id(("idx-excl-rm", i))
                         .p_1()
-                        .rounded(theme::RADIUS_SM)
+                        .rounded(theme::radius_sm())
                         .hover(|st| st.bg(p.pressed))
                         .child(Icon::new(L::X).size(px(14.)).text_color(p.text_secondary))
                         .on_click(move |_, _, cx| {

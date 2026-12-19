@@ -173,7 +173,7 @@ impl Render for FlyoutView {
         let fill = self.glass.as_ref().map(|g| glass_watch::panel_fill(p.dark, g.fallback())).or_else(|| crate::theme::popup_fill(&p));
         v_flex()
             .size_full()
-            .when(self.explorer_style, |d| d.rounded(crate::theme::RADIUS).bg(p.card_bg).border_1().border_color(p.border).shadow_lg())
+            .when(self.explorer_style, |d| d.rounded(crate::theme::radius()).bg(p.card_bg).border_1().border_color(p.border).shadow_lg())
             .when(!self.explorer_style, |d| d.when_some(fill, |d, f| d.bg(f)))
             .track_focus(&self.focus)
             // (a window of its own, opened without the main window's root: the font chosen in Settings is set here, issue 913)

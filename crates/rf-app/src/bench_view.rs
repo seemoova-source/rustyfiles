@@ -802,7 +802,7 @@ fn button(id: impl Into<ElementId>, p: &Palette, icon: L, label: impl Into<Share
         .px_3()
         .gap_2()
         .items_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .text_sm()
         .when(primary, |d| d.bg(p.accent).text_color(p.accent_text).hover(|s| s.opacity(0.9)))
         .when(!primary, |d| d.bg(p.hover).border_1().border_color(p.border).hover(|s| s.bg(p.pressed)))
@@ -814,7 +814,7 @@ fn button(id: impl Into<ElementId>, p: &Palette, icon: L, label: impl Into<Share
 }
 
 fn shell(p: &Palette) -> Div {
-    v_flex().w_full().rounded(theme::RADIUS).bg(p.hover).border_1().border_color(p.border)
+    v_flex().w_full().rounded(theme::radius()).bg(p.hover).border_1().border_color(p.border)
 }
 
 pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
@@ -899,7 +899,7 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
                 .items_center()
                 .px_4()
                 .py_3()
-                .rounded(theme::RADIUS)
+                .rounded(theme::radius())
                 .border_1()
                 .border_color(p.border)
                 .bg(p.hover)
@@ -985,7 +985,7 @@ fn race_card(p: &Palette, r: &Results, race: OpenTest, elapsed: f64) -> AnyEleme
                 .h(px(28.))
                 .flex()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .text_sm()
                 .when(on, |d| d.bg(p.selection).text_color(p.text))
                 .when(!on, |d| d.text_color(p.text_secondary).hover(|s| s.bg(p.pressed)))

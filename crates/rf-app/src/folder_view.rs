@@ -568,7 +568,7 @@ struct GridCellCtx {
 
 /// The shaded box behind every other line of the List with Settings → "Alternating row colors", as high as the tiles of the line.
 fn list_stripe(p: &Palette, row_h: Pixels) -> Div {
-    div().absolute().h(row_h - px(4.)).rounded(theme::RADIUS_SM).bg(p.stripe())
+    div().absolute().h(row_h - px(4.)).rounded(theme::radius_sm()).bg(p.stripe())
 }
 
 /// For a line of the List (`striped`: it is one of the shaded lines): whether it gets the stripe and the fill of its hovered tiles.
@@ -2878,7 +2878,7 @@ impl FolderView {
                     .px_2()
                     .gap_2()
                     .items_center()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .text_size(list_text)
                     .relative()
                     .when(hand_cursor(cx.global::<crate::settings::Settings>().single_click, is_dir), |d| d.cursor_pointer())
@@ -6819,7 +6819,7 @@ impl FolderView {
             .h(row_h - px(4.))
             .when_some(corner_check, |d, c| d.relative().child(div().absolute().top(px(5.)).left(px(5.)).child(c)))
             .when_some(compare_mark, |d, m| d.relative().child(div().absolute().top(px(5.)).right(px(5.)).child(m)))
-            .rounded(theme::RADIUS)
+            .rounded(theme::radius())
             // tiles: quiet fill + a thin accent outline (a pill would read as a crop)
             // (while it is renamed the text box's frame is the only one: two frames, one inside the other, discussion 610)
             .when(selected && !renaming_here, |d| d.bg(p.selection).border_1().border_color(p.selection_border))
@@ -7683,7 +7683,7 @@ impl FolderView {
                 .px(px(4.))
                 .gap_2()
                 .items_center()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .text_size(crate::settings::list_text_px(window))
                 .text_color(p.text)
                 .cursor_pointer()
@@ -10019,7 +10019,7 @@ impl FolderView {
                 // to press (issue 239).
                 .map(|d| if name_w.is_some() { d.self_start().max_w_full() } else { d.w_full() })
                 .px(px(4.))
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .items_center()
                 .text_size(list_text)
                 .relative()
@@ -10036,7 +10036,7 @@ impl FolderView {
                 // the focused one of several: an outline laid over the row, not a border of it, which moved the row's content and its
                 // pill a pixel (issue 276)
                 .when(cursor_outline(is_cursor, selected, self.selected.len(), self.focus_walk, self.tc_on), |d| {
-                    d.child(div().absolute().inset_0().rounded(theme::RADIUS_SM).border_1().border_color(p.selection_border))
+                    d.child(div().absolute().inset_0().rounded(theme::radius_sm()).border_1().border_color(p.selection_border))
                 })
                 .on_mouse_down(
                     MouseButton::Left,
@@ -10144,7 +10144,7 @@ impl FolderView {
                                 .px(px(5.))
                                 .items_center()
                                 .justify_end()
-                                .rounded(theme::RADIUS_SM)
+                                .rounded(theme::radius_sm())
                                 .bg(badge.fill)
                                 .when_some(badge.edge, |d, edge| d.border_1().border_color(edge))
                                 .text_color(badge.text)
@@ -10948,7 +10948,7 @@ impl FolderView {
                 .p_3()
                 .gap_2()
                 .min_w_0()
-                .rounded(theme::RADIUS)
+                .rounded(theme::radius())
                 .bg(p.tile_bg)
                 .border_1()
                 .border_color(p.border)
@@ -11103,7 +11103,7 @@ impl FolderView {
                         .gap_3()
                         .items_center()
                         .text_sm()
-                        .rounded(theme::RADIUS_SM)
+                        .rounded(theme::radius_sm())
                         .border_1()
                         .border_color(transparent_black())
                         .cursor_pointer()
@@ -11146,7 +11146,7 @@ impl FolderView {
                                 .flex()
                                 .items_center()
                                 .justify_center()
-                                .rounded(theme::RADIUS_SM)
+                                .rounded(theme::radius_sm())
                                 .hover(|s| s.bg(p.hover))
                                 .tooltip(|w, cx| gpui_kit::component::tooltip::Tooltip::new(t!("Disk kullanımını göster")).build(w, cx))
                                 .on_click(cx.listener(move |_, _, _, cx| {
@@ -11228,7 +11228,7 @@ impl FolderView {
                                     .flex()
                                     .items_center()
                                     .justify_center()
-                                    .rounded(theme::RADIUS_SM)
+                                    .rounded(theme::radius_sm())
                                     .hover(|s| s.bg(p.hover))
                                     .tooltip(|w, cx| gpui_kit::component::tooltip::Tooltip::new(t!("Disk kullanımını göster")).build(w, cx))
                                     .on_click(cx.listener(move |_, _, _, cx| {
@@ -11424,7 +11424,7 @@ impl FolderView {
                     .px_2()
                     .gap_3()
                     .items_center()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .text_sm()
                     .when(selected || checked, |d| d.bg(p.selection))
                     .when(selected, |d| d.child(home_reveal_probe(home_probe_view.clone())))
@@ -11774,7 +11774,7 @@ impl FolderView {
                                         .flex_shrink_0()
                                         .px_2()
                                         .py_0p5()
-                                        .rounded(theme::RADIUS_SM)
+                                        .rounded(theme::radius_sm())
                                         .text_xs()
                                         .text_color(p.text_secondary)
                                         .cursor_pointer()
@@ -11802,7 +11802,7 @@ impl FolderView {
                                                 .id("recent-remove")
                                                 .px_2()
                                                 .py_0p5()
-                                                .rounded(theme::RADIUS_SM)
+                                                .rounded(theme::radius_sm())
                                                 .text_xs()
                                                 .bg(p.accent)
                                                 .text_color(p.accent_text)
@@ -11831,7 +11831,7 @@ impl FolderView {
                                                 .id("recent-sel-clear")
                                                 .px_2()
                                                 .py_0p5()
-                                                .rounded(theme::RADIUS_SM)
+                                                .rounded(theme::radius_sm())
                                                 .text_xs()
                                                 .text_color(p.text_secondary)
                                                 .cursor_pointer()
@@ -12706,7 +12706,7 @@ fn static_column(
                             .px_2()
                             .gap_2()
                             .items_center()
-                            .rounded(theme::RADIUS_SM)
+                            .rounded(theme::radius_sm())
                             .when(hand_cursor(single_click, is_dir), |d| d.cursor_pointer())
                             // (with Explorer's measures the other columns write as the current one does: 12 px, the folder on the path not
                             // heavier)

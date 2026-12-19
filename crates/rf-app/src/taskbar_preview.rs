@@ -169,7 +169,7 @@ impl Render for BarPreview {
                     .items_center()
                     .justify_center()
                     .gap(px(3.))
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .when(active, |d| d.bg(p.hover))
                     .hover(|s| s.bg(p.hover))
                     .active(|s| s.bg(p.pressed))

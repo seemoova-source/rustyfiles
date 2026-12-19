@@ -304,7 +304,7 @@ impl ChoiceView {
                     .gap_2()
                     .items_center()
                     .cursor_pointer()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .hover(|s| s.bg(p.hover))
                     .child(chevron)
                     .child(box_el)
@@ -338,14 +338,14 @@ impl Render for ChoiceView {
         let summary = format!("{} / {} · {}", chosen.len(), self.tree.checked.len(), rf_core::format::size(bytes));
         let list = uniform_list("tc-list", n, cx.processor(|this, range, window, cx| this.render_rows(range, window, cx))).track_scroll(&self.scroll).flex_1().px_2();
         let small = |id: &'static str, label: SharedString| {
-            div().id(id).px_2().py_1().rounded(theme::RADIUS_SM).text_xs().cursor_pointer().bg(p.hover).hover(|s| s.bg(p.border)).child(label)
+            div().id(id).px_2().py_1().rounded(theme::radius_sm()).text_xs().cursor_pointer().bg(p.hover).hover(|s| s.bg(p.border)).child(label)
         };
         let button = |id: &'static str, label: SharedString, primary: bool| {
             div()
                 .id(id)
                 .px_4()
                 .py_1p5()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .text_sm()
                 .cursor_pointer()
                 .when(primary, |d| d.bg(p.accent).text_color(p.accent_text).border_2().border_color(transparent_black()))
@@ -383,7 +383,7 @@ impl Render for ChoiceView {
                     .h(px(560.))
                     .max_h(relative(0.9))
                     .max_w(relative(0.95))
-                    .rounded(theme::RADIUS)
+                    .rounded(theme::radius())
                     .bg(p.card_bg)
                     .border_1()
                     .border_color(p.border)
@@ -416,7 +416,7 @@ impl Render for ChoiceView {
                             .child(div().flex_1())
                             .child(div().text_xs().text_color(p.text_secondary).child(summary)),
                     )
-                    .child(div().mx_4().flex_1().min_h_0().flex().flex_col().rounded(theme::RADIUS_SM).border_1().border_color(p.border).bg(p.content_bg).py_1().child(list))
+                    .child(div().mx_4().flex_1().min_h_0().flex().flex_col().rounded(theme::radius_sm()).border_1().border_color(p.border).bg(p.content_bg).py_1().child(list))
                     .child(
                         h_flex()
                             .p_4()

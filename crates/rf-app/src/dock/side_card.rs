@@ -85,7 +85,7 @@ pub(crate) fn card(p: &Palette, s: &Settings, cx: &mut App) -> AnyElement {
             .px_3()
             .flex()
             .items_center()
-            .rounded(crate::theme::RADIUS_SM)
+            .rounded(crate::theme::radius_sm())
             .border_1()
             .border_color(p.border)
             .text_sm()

@@ -192,7 +192,7 @@ fn notice_button(id: &'static str, label: &'static str, accent: bool, p: Palette
         .px_2()
         .py_0p5()
         .flex_shrink_0()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .cursor_pointer()
         .when(accent, |d| d.text_color(p.accent))
         .hover(|st| st.bg(p.hover))

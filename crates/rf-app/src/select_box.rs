@@ -140,7 +140,7 @@ fn field(id: impl Into<SharedString>, p: &Palette, label: impl Into<SharedString
             L::ChevronDown,
         )
     } else {
-        (base.px_3().rounded(theme::RADIUS_SM).bg(p.hover).border_1().border_color(p.border).hover(|s| s.border_color(p.text_tertiary)), L::ChevronsUpDown)
+        (base.px_3().rounded(theme::radius_sm()).bg(p.hover).border_1().border_color(p.border).hover(|s| s.border_color(p.text_tertiary)), L::ChevronsUpDown)
     };
     let key_seen = key.clone();
     field

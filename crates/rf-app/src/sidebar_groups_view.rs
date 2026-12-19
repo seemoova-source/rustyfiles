@@ -21,7 +21,7 @@ pub(super) struct GroupFolderDrag {
 impl Render for GroupFolderDrag {
     fn render(&mut self, window: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         let p = Palette::for_window(window);
-        div().px_3().py_1p5().rounded(theme::RADIUS).bg(p.card_bg).border_1().border_color(p.accent).text_sm().text_color(p.text).shadow_md().child(self.title.clone())
+        div().px_3().py_1p5().rounded(theme::radius()).bg(p.card_bg).border_1().border_color(p.accent).text_sm().text_color(p.text).shadow_md().child(self.title.clone())
     }
 }
 
@@ -115,7 +115,7 @@ impl Workspace {
             .pb(px(if extra_compact { 2. } else { 4. }))
             .gap_1()
             .items_center()
-            .rounded(theme::RADIUS_SM)
+            .rounded(theme::radius_sm())
             .text_xs()
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(p.text_tertiary)
@@ -218,7 +218,7 @@ impl Workspace {
             .gap_1()
             .items_center()
             .justify_center()
-            .rounded(theme::RADIUS_SM)
+            .rounded(theme::radius_sm())
             .text_sm()
             .text_color(p.text_secondary)
             .hover(|d| d.bg(p.hover).text_color(p.text))

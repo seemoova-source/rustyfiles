@@ -56,7 +56,7 @@ fn render(v: &Entity<FolderView>, owner: AnyWindowHandle, dual: Rc<Cell<bool>>, 
             .gap_1()
             .items_center()
             .justify_center()
-            .rounded(theme::RADIUS)
+            .rounded(theme::radius())
             .text_xs()
             .when(on, |d| d.bg(p.accent).text_color(p.accent_text))
             .when(!on, |d| d.bg(p.hover).hover(|s| s.bg(p.pressed)))

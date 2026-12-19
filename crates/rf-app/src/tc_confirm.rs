@@ -59,7 +59,7 @@ impl Render for Confirm {
             .w_full()
             .max_h(px(220.))
             .overflow_y_scroll()
-            .rounded(crate::theme::RADIUS_SM)
+            .rounded(crate::theme::radius_sm())
             .border_1()
             .border_color(p.border)
             .bg(p.content_bg)

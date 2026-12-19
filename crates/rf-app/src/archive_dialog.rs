@@ -473,7 +473,7 @@ impl Form {
             .px_1()
             .gap_2()
             .items_center()
-            .rounded(theme::RADIUS_SM)
+            .rounded(theme::radius_sm())
             .border_1()
             .border_color(if ringed { p.text } else { hsla(0., 0., 0., 0.) })
             .child(mark)

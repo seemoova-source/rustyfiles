@@ -1831,7 +1831,7 @@ impl Render for QuickSearch {
                                 div()
                                     .id("qs-forget-all")
                                     .px_1()
-                                    .rounded(theme::RADIUS_SM)
+                                    .rounded(theme::radius_sm())
                                     .cursor_pointer()
                                     .hover(|s| s.bg(p.hover).text_color(p.text))
                                     .child(t!("Temizle"))
@@ -1872,7 +1872,7 @@ impl Render for QuickSearch {
                     .px_2()
                     .gap_3()
                     .items_center()
-                    .rounded(theme::RADIUS_SM)
+                    .rounded(theme::radius_sm())
                     .when(sel, |d| d.bg(p.selection).child(theme::selection_pill(&p)))
                     .when(!sel, |d| d.hover(|s| s.bg(p.hover)))
                     .child(icon)
@@ -1891,7 +1891,7 @@ impl Render for QuickSearch {
                                 .id(("qs-forget", ix))
                                 .flex_shrink_0()
                                 .p_1()
-                                .rounded(theme::RADIUS_SM)
+                                .rounded(theme::radius_sm())
                                 .when(!sel, |d| d.opacity(0.).group_hover("qs-row", |s| s.opacity(1.)))
                                 .hover(|s| s.bg(p.hover))
                                 .child(Icon::new(L::X).size(px(12.)).text_color(p.text_secondary))
@@ -2016,7 +2016,7 @@ impl Render for QuickSearch {
                                 .relative()
                                 // the New Year's frost (seasonal.rs), rounded like the window's top (8 px on Windows 11, none on 10)
                                 .when(crate::seasonal::on(cx), |d| {
-                                    let corner = if rf_win::osver::build() >= 22000 { f32::from(theme::RADIUS) } else { 0. };
+                                    let corner = if rf_win::osver::build() >= 22000 { f32::from(theme::radius()) } else { 0. };
                                     d.child(crate::seasonal::frost_corners(corner, 0., p.dark))
                                 })
                                 .child(Icon::new(L::Search).size(px(20.)).text_color(p.text_secondary))

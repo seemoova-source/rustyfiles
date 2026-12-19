@@ -838,7 +838,7 @@ impl Render for MenuView {
                         .flex()
                         .items_center()
                         .justify_center()
-                        .rounded(theme::RADIUS_SM)
+                        .rounded(theme::radius_sm())
                         .bg(if hot { pressed } else { field })
                         .when(faint, |d| d.opacity(0.45))
                         .when(!faint, |d| d.cursor_pointer().hover(move |s| s.bg(pressed)))

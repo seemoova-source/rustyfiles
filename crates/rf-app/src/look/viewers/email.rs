@@ -159,7 +159,7 @@ impl Viewer for EmailViewer {
                         .gap_2()
                         .px_3()
                         .py_1()
-                        .rounded(crate::theme::RADIUS_SM)
+                        .rounded(crate::theme::radius_sm())
                         .bg(p.hover)
                         .text_sm()
                         .child(div().text_color(p.text).child(name.clone()))

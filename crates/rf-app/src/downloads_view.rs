@@ -281,7 +281,7 @@ fn icon_button(id: impl Into<ElementId>, icon: L, tip: &'static str, p: &Palette
         .flex()
         .items_center()
         .justify_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .cursor_pointer()
         .hover(move |s| s.bg(hover))
         .tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(tip).build(w, cx))
@@ -406,7 +406,7 @@ impl Render for DownloadsView {
                 .id("dl-clear")
                 .px_2()
                 .py_1()
-                .rounded(theme::RADIUS_SM)
+                .rounded(theme::radius_sm())
                 .text_xs()
                 .text_color(p.text_secondary)
                 .cursor_pointer()
@@ -538,7 +538,7 @@ fn live_row(d: &Live, p: &Palette, me: WeakEntity<DownloadsView>) -> AnyElement 
         .py_2()
         .gap_3()
         .items_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .hover(|s| s.bg(p.hover))
         .child(div().size(px(32.)).flex_shrink_0().flex().items_center().justify_center().rounded(px(8.)).bg(p.card_bg).child(Icon::new(if d.torrent { L::Magnet } else { L::FileDown }).size(px(16.)).text_color(p.text_secondary)))
         .child(
@@ -580,7 +580,7 @@ fn seeding_row(d: &Live, p: &Palette, me: WeakEntity<DownloadsView>) -> AnyEleme
         .py_2()
         .gap_3()
         .items_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .hover(|s| s.bg(p.hover))
         .child(div().size(px(32.)).flex_shrink_0().flex().items_center().justify_center().rounded(px(8.)).bg(p.card_bg).child(Icon::new(L::FolderDown).size(px(16.)).text_color(ember())))
         .child(
@@ -639,7 +639,7 @@ fn done_row(i: usize, e: &Entry, there: bool, p: &Palette) -> AnyElement {
         .py_1p5()
         .gap_3()
         .items_center()
-        .rounded(theme::RADIUS_SM)
+        .rounded(theme::radius_sm())
         .hover(|s| s.bg(p.hover))
         .when(there, |d| d.cursor_pointer().on_click(move |ev, _, cx| {
             if ev.click_count() >= 2 {

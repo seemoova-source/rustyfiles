@@ -35,6 +35,33 @@ impl ThemePref {
     }
 }
 
+/// How round the corners of the panels, cards, tabs and buttons are (this edition's own setting).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "lowercase")]
+pub enum CornerShape {
+    /// Square corners.
+    Sharp,
+    /// A little round.
+    Curved,
+    /// The look as it is designed.
+    #[default]
+    Rounded,
+    /// Nearly a pill.
+    Round,
+}
+
+impl CornerShape {
+    /// The scale over the two radii the look is drawn with (see `theme::set_rounding`).
+    pub fn scale(self) -> f32 {
+        match self {
+            CornerShape::Sharp => 0.0,
+            CornerShape::Curved => 0.55,
+            CornerShape::Rounded => 1.0,
+            CornerShape::Round => 1.9,
+        }
+    }
+}
+
 /// Generic file icons: the shell's current pictures or a freedesktop pack in `icon-themes/`.
 /// Old settings have no key and stay on `Windows`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -1011,6 +1038,8 @@ pub enum DialogPlacement {
 #[serde(default)]
 pub struct Settings {
     pub theme: ThemePref,
+    /// The corners of the panels, cards, tabs and buttons (see [`CornerShape`]).
+    pub corner_shape: CornerShape,
     /// UI language (`system` follows the Windows UI language).
     pub language: Lang,
     pub default_view: DefaultView,
@@ -2223,6 +2252,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: ThemePref::Black,
+            corner_shape: CornerShape::Rounded,
             language: Lang::from_code("ar"),
             default_view: DefaultView::Adaptive,
             default_row_size: 1,
@@ -3271,6 +3301,7 @@ impl Settings {
         crate::background::sync_tray(self.run_in_background, self.hide_tray_icon);
         crate::background::sync_explorer_catch(self.catch_explorer_windows);
         crate::cursor_blur::sync(self);
+        crate::theme::set_rounding(self.corner_shape.scale());
         crate::themes::install_shipped();
         crate::themes::set(&self.theme_folder);
         rf_win::thumb_disk::configure(

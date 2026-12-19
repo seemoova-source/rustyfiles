@@ -263,7 +263,7 @@ impl Render for HashPanel {
                                 .id("hp-cancel")
                                 .px_2()
                                 .py_0p5()
-                                .rounded(theme::RADIUS_SM)
+                                .rounded(theme::radius_sm())
                                 .text_xs()
                                 .bg(p.hover)
                                 .cursor_pointer()
@@ -316,7 +316,7 @@ impl Render for HashPanel {
                 v_flex()
                     .gap_1()
                     .p_2()
-                    .rounded(theme::RADIUS)
+                    .rounded(theme::radius())
                     .bg(p.hover)
                     .child(
                         h_flex()
@@ -330,7 +330,7 @@ impl Render for HashPanel {
                                     .flex()
                                     .items_center()
                                     .justify_center()
-                                    .rounded(theme::RADIUS_SM)
+                                    .rounded(theme::radius_sm())
                                     .when(value.is_some(), |d| d.cursor_pointer().hover(|s| s.bg(p.pressed)))
                                     .when(value.is_none(), |d| d.opacity(0.4))
                                     .child(if copied {

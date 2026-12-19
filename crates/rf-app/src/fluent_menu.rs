@@ -965,7 +965,7 @@ impl Render for LevelView {
         }
         // Solid menus take their colors from the theme.
         let surface = if self.opaque {
-            div().size_full().rounded(theme::RADIUS).bg(p.card_bg).border_1().border_color(p.border).shadow_lg()
+            div().size_full().rounded(theme::radius()).bg(p.card_bg).border_1().border_color(p.border).shadow_lg()
         } else {
             let fill = self.glass.as_ref().map(|g| glass_watch::panel_fill(p.dark, g.fallback())).or_else(|| theme::popup_fill(&p));
             div().size_full().when_some(fill, |d, f| d.bg(f))
@@ -2044,7 +2044,7 @@ impl Render for MenuView {
                     .left(px(x))
                     .top(px(y))
                     .w(px(self.width()))
-                    .rounded(theme::RADIUS)
+                    .rounded(theme::radius())
                     .bg(p.card_bg)
                     .border_1()
                     .border_color(p.border)

@@ -581,8 +581,29 @@ pub fn pill_insets(above: bool, below: bool) -> (f32, f32) {
     (if above { 1. } else { 8. }, if below { 1. } else { 8. })
 }
 
-pub const RADIUS: Pixels = px(8.);
-pub const RADIUS_SM: Pixels = px(6.);
+/// How round the corners are, in thousandths of the designed radius: 0 sharp, 1000 as designed,
+/// more rounder still. This edition's setting (`Settings::corner_shape`), read on every draw.
+static ROUNDING: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(1000);
+
+/// Sets the rounding of every panel, card and tab (see [`ROUNDING`]).
+pub fn set_rounding(scale: f32) {
+    let per_mille = (scale.max(0.0) * 1000.0).round() as u32;
+    ROUNDING.store(per_mille, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn rounded(base: f32) -> Pixels {
+    px(base * ROUNDING.load(std::sync::atomic::Ordering::Relaxed) as f32 / 1000.0)
+}
+
+/// A panel's or a card's corner.
+pub fn radius() -> Pixels {
+    rounded(8.)
+}
+
+/// A small corner: a button, a tab, a chip.
+pub fn radius_sm() -> Pixels {
+    rounded(6.)
+}
 pub const ROW_H: Pixels = px(30.);
 pub const TITLEBAR_H: Pixels = px(40.);
 

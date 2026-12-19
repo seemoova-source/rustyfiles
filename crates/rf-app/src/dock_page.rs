@@ -1567,7 +1567,7 @@ fn text_editor(
 /// What stands where the control would be while the dock is off: the current value, with nothing to click.
 fn inert_control(p: &Palette, s: &Settings, e: &Entry) -> AnyElement {
     let label = |text: String| {
-        div().h(px(32.)).px_3().flex().items_center().rounded(crate::theme::RADIUS_SM).border_1().border_color(p.border).text_sm().child(text).into_any_element()
+        div().h(px(32.)).px_3().flex().items_center().rounded(crate::theme::radius_sm()).border_1().border_color(p.border).text_sm().child(text).into_any_element()
     };
     match e.control {
         // over glass the same liquid switch as the live ones (a click does nothing); the card around it is dimmed
