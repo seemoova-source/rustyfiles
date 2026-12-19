@@ -1903,6 +1903,10 @@ pub fn route_ipc_shown(msg: String, cx: &mut App) -> bool {
         crate::today_view::open_window(cx);
         return true;
     }
+    if msg.trim() == crate::forgotten_view::LAUNCH_ARG {
+        crate::forgotten_view::open_window(cx);
+        return true;
+    }
     if msg.trim() == crate::quick_search::LAUNCH_ARG {
         crate::quick_search::toggle(cx);
         return true;

@@ -103,8 +103,9 @@ jobs:
           Shot 'shot-themes.png'
           Stop-Process -Id $p3.Id -Force -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 4
-          # the day's timeline window
+          # the day's timeline window, and the files a year untouched
           Run '--today' 22 'shot-today.png'
+          Run '--forgotten' 22 'shot-forgotten.png'
           # the same program with one of the shipped themes chosen
           $cfg2 = Join-Path $env:RUNNER_TEMP 'cfg-ruby'
           New-Item -ItemType Directory $cfg2 -Force | Out-Null
