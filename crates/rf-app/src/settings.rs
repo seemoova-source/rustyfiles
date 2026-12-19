@@ -2222,7 +2222,7 @@ impl SidebarRecyclePlace {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            theme: ThemePref::System,
+            theme: ThemePref::Black,
             language: Lang::from_code("ar"),
             default_view: DefaultView::Adaptive,
             default_row_size: 1,

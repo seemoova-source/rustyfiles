@@ -56,7 +56,7 @@ jobs:
         run: |
           $cfg = Join-Path $env:RUNNER_TEMP 'cfg'
           New-Item -ItemType Directory $cfg -Force | Out-Null
-          Set-Content -Path "$cfg\settings.toml" -Value 'language = "ar"' -Encoding utf8
+          [System.IO.File]::WriteAllText("$cfg\settings.toml", "language = `"ar`"", (New-Object System.Text.UTF8Encoding($false)))
           $env:RUSTYFILES_CONFIG_DIR = $cfg
           $env:RUSTYFILES_RENDERER = 'cpu'
           # a folder of sample files with Arabic names, and a zip of them, for the browsing and archive shots
@@ -90,7 +90,7 @@ jobs:
           # the same program with one of the shipped themes chosen
           $cfg2 = Join-Path $env:RUNNER_TEMP 'cfg-ruby'
           New-Item -ItemType Directory $cfg2 -Force | Out-Null
-          Set-Content -Path "$cfg2\settings.toml" -Value "language = `"ar`"`ntheme_folder = `"ياقوت`"" -Encoding utf8
+          [System.IO.File]::WriteAllText("$cfg2\settings.toml", "language = `"ar`"`ntheme_folder = `"ياقوت`"", (New-Object System.Text.UTF8Encoding($false)))
           $env:RUSTYFILES_CONFIG_DIR = $cfg2
           Run $demo 30 'shot-theme-ruby.png'
           Get-ChildItem "$env:GITHUB_WORKSPACE\shot-*.png" | Select-Object Name, Length | Format-Table -AutoSize
