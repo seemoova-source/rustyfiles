@@ -122,6 +122,8 @@ pub fn open_window(cx: &mut App) {
     };
     let _ = cx.open_window(options, |window, cx| {
         window.set_window_title("الملفات اللي بتنسى");
+        // shown in front of the main window it starts beside (a start with the argument is a request to see it)
+        window.activate_window();
         cx.new(ForgottenView::new)
     });
 }

@@ -103,9 +103,30 @@ jobs:
           Shot 'shot-themes.png'
           Stop-Process -Id $p3.Id -Force -ErrorAction SilentlyContinue
           Start-Sleep -Seconds 4
-          # the day's timeline window, and the files a year untouched
-          Run '--today' 22 'shot-today.png'
-          Run '--forgotten' 22 'shot-forgotten.png'
+          # the day's timeline window, and the files a year untouched: the window itself, brought to the front
+          # (it opens beside the main window, which would otherwise be the one in the picture)
+          $sig2 = @"
+          using System;using System.Runtime.InteropServices;
+          public class W2 { [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string n);
+          [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+          [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c); }
+          "@
+          Add-Type $sig2
+          function RunWindow($argList, $title, $name) {
+            $p = Start-Process -FilePath 'publish\Dar.exe' -ArgumentList $argList -PassThru
+            Start-Sleep -Seconds 20
+            for ($i = 0; $i -lt 20; $i++) {
+              $h = [W2]::FindWindow($null, $title)
+              if ($h -ne [IntPtr]::Zero) { break }
+              Start-Sleep -Milliseconds 500
+            }
+            if ($h -ne [IntPtr]::Zero) { [W2]::ShowWindow($h, 9) | Out-Null; [W2]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Seconds 3 }
+            Shot $name
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 4
+          }
+          RunWindow '--today' 'شريط زمن النهاردة' 'shot-today.png'
+          RunWindow '--forgotten' 'الملفات اللي بتنسى' 'shot-forgotten.png'
           # the same program with one of the shipped themes chosen
           $cfg2 = Join-Path $env:RUNNER_TEMP 'cfg-ruby'
           New-Item -ItemType Directory $cfg2 -Force | Out-Null

@@ -7010,7 +7010,15 @@ fn about_wordmark(p: &Palette) -> AnyElement {
         .pb_3()
         .gap_1()
         .child(div().text_lg().font_weight(FontWeight::BOLD).text_color(p.accent).child(crate::brand::NAME_AR))
-        .child(div().text_xs().text_color(p.text_secondary).child("نسخة عربية من rustyfiles"))
+        // the line the owner asked for, right under the name: his own credit, whole, in the look's gold
+        .child(
+            div()
+                .text_sm()
+                .font_weight(FontWeight::BOLD)
+                .text_color(p.accent)
+                .whitespace_nowrap()
+                .child("فكرة وإنشاء وتصميم: حمدي خالد"),
+        )
         .into_any_element()
 }
 
