@@ -113,8 +113,14 @@ jobs:
           "@
           Add-Type $sig2
           function RunWindow($argList, $title, $name) {
-            $p = Start-Process -FilePath 'publish\Dar.exe' -ArgumentList $argList -PassThru
+            $err = Join-Path $env:RUNNER_TEMP "err-$name.txt"
+            $out = Join-Path $env:RUNNER_TEMP "out-$name.txt"
+            $p = Start-Process -FilePath 'publish\Dar.exe' -ArgumentList $argList -PassThru -RedirectStandardError $err -RedirectStandardOutput $out
             Start-Sleep -Seconds 20
+            "--- windows of the program ($name):"
+            Get-Process Dar -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle | Format-Table -AutoSize | Out-String
+            if (Test-Path $err) { "--- stderr ($name):"; Get-Content $err -Tail 40 }
+            if (Test-Path $out) { "--- stdout ($name):"; Get-Content $out -Tail 20 }
             for ($i = 0; $i -lt 20; $i++) {
               $h = [W2]::FindWindow($null, $title)
               if ($h -ne [IntPtr]::Zero) { break }

@@ -131,10 +131,13 @@ pub fn open_window(cx: &mut App) {
         window_background: crate::theme::cleartype_material(WindowBackgroundAppearance::MicaBackdrop),
         ..gpui_kit::component::TitleBar::window_options()
     };
-    let _ = cx.open_window(options, |window, cx| {
+    let opened = cx.open_window(options, |window, cx| {
         window.set_window_title("شريط زمن النهاردة");
         // shown in front of the main window it starts beside (a start with the argument is a request to see it)
         window.activate_window();
         cx.new(TodayView::new)
     });
+    if let Err(e) = opened {
+        eprintln!("today window: {e:#}");
+    }
 }

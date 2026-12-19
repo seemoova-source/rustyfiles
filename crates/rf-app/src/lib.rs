@@ -1622,12 +1622,6 @@ pub fn main() {
     if downloads_window {
         let _ = ipc_tx.unbounded_send(downloads_view::LAUNCH_ARG.to_string());
     }
-    if today_window {
-        let _ = ipc_tx.unbounded_send(today_view::LAUNCH_ARG.to_string());
-    }
-    if forgotten_window {
-        let _ = ipc_tx.unbounded_send(forgotten_view::LAUNCH_ARG.to_string());
-    }
     if let Some(rx) = shell_select {
         let tx = ipc_tx.clone();
         std::thread::spawn(move || {
@@ -1760,6 +1754,13 @@ pub fn main() {
                     let _ = cx.update(|cx| {
                         open_main_window(first, None, None, cx);
                         start_mark("window opened");
+                        // `--today` / `--forgotten`: their own window beside the main one (a second launch reaches them through the pipe)
+                        if today_window {
+                            crate::today_view::open_window(cx);
+                        }
+                        if forgotten_window {
+                            crate::forgotten_view::open_window(cx);
+                        }
                         // a new install: one question in this window, nothing taken over without it
                         installer::ask_first_start(cx);
                 fast_start::remember(cx);
