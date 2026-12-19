@@ -41,6 +41,7 @@ mod bench_view;
 #[cfg(windows)]
 mod fast_start;
 mod brand;
+mod exe;
 mod ui_font;
 mod settings_transfer;
 mod donate;

@@ -77,9 +77,9 @@ fn open_in_rustyfiles(path: PathBuf) {
         if rf_win::single_instance::send_to(&rf_win::single_instance::instance_name(), &msg) {
             return;
         }
-        let exe = std::env::current_exe().map(|e| e.with_file_name("rustyfiles.exe"));
+        let exe = crate::exe::main_exe();
         match exe {
-            Ok(exe) if exe.exists() => {
+            Some(exe) if exe.exists() => {
                 if let Err(e) = std::process::Command::new(exe).arg(arg).spawn() {
                     log::warn!("rustyfiles başlatılamadı: {e}");
                 }

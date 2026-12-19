@@ -5,6 +5,16 @@
 
 use std::sync::Arc;
 
+/// This edition: «دار الملفات» (Dar), an Arabic edition of rustyfiles for Hamdy Khaled.
+pub const NAME_AR: &str = "دار الملفات";
+/// The same name in Latin letters, where a Latin name is needed (file names, folders, release tags).
+pub const NAME_LATIN: &str = "Dar";
+/// Who this edition is for (About page).
+pub const AUTHOR: &str = "حمدي خالد";
+/// The open-source program this edition is built on (MIT), credited in About as its licence requires.
+pub const UPSTREAM: &str = "https://github.com/gelenmedya/rustyfiles";
+
+
 use gpui_kit::RenderImage;
 
 /// The wordmark's SVG: ink `#f2f0ec` for "rusty", ember for "files" and the logo's own colours.

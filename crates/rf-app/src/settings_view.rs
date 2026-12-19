@@ -6935,24 +6935,14 @@ const RELEASES_URL: &str = "https://github.com/gelenmedya/rustyfiles/releases";
 /// The About page's top: the logo beside the name (the brand wordmark, as on rustyfiles.com and the speed test card), drawn once per
 /// theme at twice its size so it stays sharp up to 200 % scaling.
 fn about_wordmark(p: &Palette) -> AnyElement {
-    use std::sync::{Arc, Mutex};
-    static DRAWN: Mutex<[Option<Arc<gpui_kit::RenderImage>>; 2]> = Mutex::new([None, None]);
-    const HEIGHT: f32 = 44.0;
-    let ink = if p.dark { crate::brand::WORDMARK_INK } else { "#1b1a1f" };
-    let image = {
-        let mut drawn = DRAWN.lock().unwrap_or_else(|e| e.into_inner());
-        let slot = &mut drawn[p.dark as usize];
-        if slot.is_none() {
-            *slot = crate::brand::wordmark_image((HEIGHT * 2.0) as u32, ink);
-        }
-        slot.clone()
-    };
-    let Some(image) = image else { return div().into_any_element() };
-    div()
+    // (this edition's own name where the upstream wordmark stood: «سِجل», in the gold of its look)
+    v_flex()
         .px_1()
         .pt_2()
         .pb_3()
-        .child(gpui_kit::img(image).h(px(HEIGHT)).w(px(HEIGHT * crate::brand::wordmark_aspect())))
+        .gap_1()
+        .child(div().text_lg().font_weight(FontWeight::BOLD).text_color(p.accent).child(crate::brand::NAME_AR))
+        .child(div().text_xs().text_color(p.text_secondary).child("نسخة عربية من برنامج الملفات rustyfiles"))
         .into_any_element()
 }
 
@@ -6991,11 +6981,28 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
         card(
             p,
             L::FolderOpen,
-            "rustyfiles",
+            crate::brand::NAME_AR,
             Some(&version),
-            button("copy-ver", p, t!("Kopyala"), move |_, cx| cx.write_to_clipboard(ClipboardItem::new_string(format!("rustyfiles {ver}")))),
+            button("copy-ver", p, t!("Kopyala"), move |_, cx| cx.write_to_clipboard(ClipboardItem::new_string(format!("{} {ver}", crate::brand::NAME_AR)))),
         ),
         update_card(p, &s),
+        section(p, "حمدي خالد"),
+        link_row(p, "sejl-novelflex", L::Globe, "NovelFlex", Some("رواياته على منصة نوفل فليكس"), |_, _| open_url("https://novelflex.online/")),
+        link_row(p, "sejl-ig", L::Globe, "Instagram", Some("@seemoova"), |_, _| open_url("https://www.instagram.com/seemoova/")),
+        link_row(p, "sejl-fb", L::Globe, "Facebook", Some("SeeMoova"), |_, _| open_url("https://www.facebook.com/seemoova")),
+        link_row(p, "sejl-tiktok", L::Globe, "TikTok", Some("@seemoova2"), |_, _| open_url("https://www.tiktok.com/@seemoova2")),
+        link_row(p, "sejl-youtube", L::Globe, "YouTube", Some("قناة See Moova"), |_, _| open_url("https://www.youtube.com/@seemoova-m2n")),
+        link_row(p, "sejl-dailymotion", L::Globe, "Dailymotion", Some("seemoova"), |_, _| open_url("https://www.dailymotion.com/user/seemoova")),
+        link_row(p, "sejl-pinterest", L::Globe, "Pinterest", Some("seemoova"), |_, _| open_url("https://www.pinterest.com/seemoova/")),
+        link_row(p, "sejl-telegram", L::MessageCircle, "Telegram", Some("قناة القصص والروايات"), |_, _| open_url("https://t.me/seemoova_novels")),
+        link_row(
+            p,
+            "sejl-upstream",
+            L::ScrollText,
+            "rustyfiles",
+            Some("الأصل مفتوح المصدر برخصة MIT — جيت هب"),
+            |_, _| open_url(crate::brand::UPSTREAM),
+        ),
         section(p, "GitHub"),
         link_row(p, "gh-star", L::Star, t!("GitHub'da yıldız ver"), Some(t!("rustyfiles işinize yarıyorsa başkalarının da bulmasına yardım eder.")), |_, _| open_url(REPO_URL)),
         link_row(p, "coffee", L::Coffee, t!("Geliştiriciye bir kahve ısmarla"), Some(t!("rustyfiles'ı tek başıma geliştiriyorum; her destek, devam etmeme yardım eder.")), |_, _| open_url(crate::installer::DONATE)),

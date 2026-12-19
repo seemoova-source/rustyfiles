@@ -1,12 +1,13 @@
 name: Win Build
 
-# Builds the Windows x64 program of the Arabic edition of Files and uploads the
-# files a portable build needs. Run by hand: Actions > Win Build > Run workflow.
+# Builds the Windows x64 program of «دار الملفات» (the Arabic hologram edition of Files), packs the
+# portable zip, then opens the program on the runner and saves screenshots so the look can be checked
+# from outside. Run by hand: Actions > Win Build.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version label written into the artifact name"
+        description: "Version label written into the artifact and zip names"
         required: false
         default: "1.3.1-ar.1"
 
@@ -32,14 +33,66 @@ jobs:
         run: |
           New-Item -ItemType Directory publish | Out-Null
           $a = 'target/release'
-          foreach ($f in @('rustyfiles.exe','directlook.exe','rustyfiles-shellguard.exe','rustyfiles-elevated.exe','rustyfiles-launcher.exe','rustyfiles_dialog.dll','LICENSE')) {
+          Copy-Item "$a/rustyfiles.exe" publish/Dar.exe
+          foreach ($f in @('directlook.exe','rustyfiles-shellguard.exe','rustyfiles-elevated.exe','rustyfiles-launcher.exe','rustyfiles_dialog.dll','LICENSE')) {
             if (Test-Path "$a/$f") { Copy-Item "$a/$f" publish }
           }
+          Copy-Item 'packaging/dar/اقرأني.txt' publish
+          Compress-Archive -Path publish\* -DestinationPath "Dar-${{ inputs.version }}-win-x64.zip"
           Get-ChildItem publish | Select-Object Name, Length | Format-Table -AutoSize
+          (Get-Item 'publish\Dar.exe').VersionInfo | Select-Object FileDescription, ProductName, OriginalFilename | Format-List
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: win-x64
-          path: publish
+          path: |
+            publish
+            Dar-*.zip
           if-no-files-found: error
+          retention-days: 7
+      - name: Screenshot
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $cfg = Join-Path $env:RUNNER_TEMP 'cfg'
+          New-Item -ItemType Directory $cfg -Force | Out-Null
+          Set-Content -Path "$cfg\settings.toml" -Value 'language = "ar"' -Encoding utf8
+          $env:RUSTYFILES_CONFIG_DIR = $cfg
+          $env:RUSTYFILES_RENDERER = 'cpu'
+          # a folder of sample files with Arabic names, and a zip of them, for the browsing and archive shots
+          $demo = Join-Path $env:RUNNER_TEMP 'demo'
+          New-Item -ItemType Directory $demo -Force | Out-Null
+          $names = @('فصل أول - الحقيقة لا تعيد الموتى.docx','خطة العمل ٢٠٢٦.xlsx','صورة الغلاف.png','تقرير الأداء.pdf','موسيقى المقدمة.mp3','أرشيف الروايات.zip','ملاحظات.txt','عرض تقديمي.pptx')
+          foreach ($n in $names) { Set-Content -Path (Join-Path $demo $n) -Value 'x' -Encoding utf8 }
+          New-Item -ItemType Directory (Join-Path $demo 'روايات') -Force | Out-Null
+          $zip = Join-Path $env:RUNNER_TEMP 'archive.zip'
+          Compress-Archive -Path (Join-Path $demo '*') -DestinationPath $zip
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap($b.Width, $b.Height)
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("$env:GITHUB_WORKSPACE\$name", [System.Drawing.Imaging.ImageFormat]::Png)
+          }
+          function Run($argList, $wait, $name) {
+            $p = Start-Process -FilePath 'publish\Dar.exe' -ArgumentList $argList -PassThru
+            Start-Sleep -Seconds $wait
+            Shot $name
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            Start-Sleep -Seconds 4
+          }
+          Run $demo 30 'shot-browse.png'
+          Run '--settings=about' 25 'shot-about.png'
+          Run '--settings=appearance' 25 'shot-appearance.png'
+          Run $zip 30 'shot-archive.png'
+          Get-ChildItem "$env:GITHUB_WORKSPACE\shot-*.png" | Select-Object Name, Length | Format-Table -AutoSize
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shot-*.png
+          if-no-files-found: warn
           retention-days: 7

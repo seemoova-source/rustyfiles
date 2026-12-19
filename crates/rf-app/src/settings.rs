@@ -14,8 +14,9 @@ use crate::gpui_platform_windows;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum ThemePref {
+    /// (this edition opens black and gold: `Black` with the gold accent)
     #[default]
-    System,
+    Black,
     Light,
     Dark,
     /// Pure black for OLED screens: black surfaces, white text, no see-through material (issue 45: "A true black background
@@ -2223,7 +2224,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             theme: ThemePref::System,
-            language: Lang::System,
+            language: Lang::from_code("ar"),
             default_view: DefaultView::Adaptive,
             default_row_size: 1,
             default_grid_size: 2,

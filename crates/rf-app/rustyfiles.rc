@@ -1,3 +1,4 @@
+#pragma code_page(65001)
 // App icon: id 1 is what GPUI loads for its windows (platform.rs load_icon).
 1 ICON "assets/rustyfiles.ico"
 
@@ -12,13 +13,14 @@ BEGIN
   BEGIN
     BLOCK "041F04B0"
     BEGIN
-      VALUE "FileDescription", "rustyfiles"
-      VALUE "CompanyName", "Gelen Medya"
-      VALUE "ProductName", "rustyfiles"
+      VALUE "FileDescription", "دار الملفات — مدير ملفات عربي سريع"
+      VALUE "CompanyName", "حمدي خالد"
+      VALUE "ProductName", "دار الملفات"
       VALUE "FileVersion", "0.1.0"
       VALUE "ProductVersion", "0.1.0"
-      VALUE "OriginalFilename", "rustyfiles.exe"
-      VALUE "InternalName", "rustyfiles"
+      VALUE "OriginalFilename", "Dar.exe"
+      VALUE "InternalName", "dar"
+      VALUE "Comments", "نسخة عربية من rustyfiles (رخصة MIT) — github.com/gelenmedya/rustyfiles"
     END
   END
   BLOCK "VarFileInfo"

@@ -74,7 +74,8 @@ impl Lang {
     /// languages are left out until GPUI lays text out right to left (they draw reversed now).
     pub fn all() -> Vec<Lang> {
         let mut v = vec![Lang::Tr, Lang::En];
-        let mut others: Vec<Lang> = (0..LOCALES.len() as u16).map(Lang::Other).filter(|l| !l.is_rtl()).collect();
+        // (this edition shows Arabic: its texts are laid out right to left by `rtl::display_text` at the draw sites that need it)
+        let mut others: Vec<Lang> = (0..LOCALES.len() as u16).map(Lang::Other).filter(|l| !l.is_rtl() || l.code() == "ar").collect();
         others.sort_by_key(|l| l.native_name().to_lowercase());
         v.extend(others);
         v

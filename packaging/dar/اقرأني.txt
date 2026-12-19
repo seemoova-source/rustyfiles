@@ -1,0 +1,26 @@
+دار الملفات — مدير ملفات عربي سريع
+==================================
+
+دار الملفات نسخة عربية من برنامج rustyfiles مفتوح المصدر، معدّلة لحمدي خالد.
+
+طريقة التشغيل
+-------------
+فك الضغط في فولدر ثابت، وبعد كده شغّل Dar.exe.
+من غير تثبيت، ومن غير إنترنت.
+
+حقوق وترخيص
+-----------
+البرنامج الأصلي: rustyfiles — https://github.com/gelenmedya/rustyfiles
+الرخصة: MIT. نص الرخصة الكامل في ملف LICENSE المرفق، وحقوق صاحب البرنامج الأصلي محفوظة كما هي.
+التعديلات في هذه النسخة (التعريب، الهولوجرام، الاسم والأيقونة) لحمدي خالد.
+
+حمدي خالد على المنصات
+----------------------
+NovelFlex      https://novelflex.online/
+Instagram      https://www.instagram.com/seemoova/
+Facebook       https://www.facebook.com/seemoova
+TikTok         https://www.tiktok.com/@seemoova2
+YouTube        https://www.youtube.com/@seemoova-m2n
+Dailymotion    https://www.dailymotion.com/user/seemoova
+Pinterest      https://www.pinterest.com/seemoova/
+Telegram       https://t.me/seemoova_novels

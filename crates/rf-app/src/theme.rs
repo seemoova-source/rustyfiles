@@ -56,6 +56,9 @@ fn mix_rgb(c: u32, to: u32, t: f32) -> u32 {
     ch(16) | ch(8) | ch(0)
 }
 
+/// The gold of this edition's look (the accent, the selection border, the tab wash).
+pub const GOLD: u32 = 0xD4AF37;
+
 fn hexa(c: u32, a: f32) -> Hsla {
     let mut h: Hsla = rgb(c).into();
     h.a = a;
@@ -169,33 +172,36 @@ impl Palette {
 
     /// Pure black for OLED screens (issue 45): the dark palette with every surface black and opaque, the text white, and the lines
     /// and fills just bright enough to be seen on black.
+    /// This edition's look: a hologram. Deep, see-through black panels floating over the desktop,
+    /// their edges a lit gold, the text warm white and the accent gold.
     pub fn black() -> Self {
         Self {
-            window_bg: hex(0x000000),
-            titlebar_bg: hexa(0x000000, 0.0),
-            sidebar_bg: hexa(0x000000, 0.0),
-            content_bg: hex(0x000000),
-            address_bg: hexa(0x000000, 0.0),
-            toolbar_bg: hexa(0x000000, 0.0),
-            card_bg: hex(0x0A0A0A),
-            bar_bg: hexa(0x000000, 0.0),
-            tile_bg: hexa(0xFFFFFF, 0.04),
-            tile_hover: hexa(0xFFFFFF, 0.08),
-            border: hexa(0xFFFFFF, 0.14),
-            divider: hexa(0xFFFFFF, 0.12),
-            text: hex(0xFFFFFF),
-            text_secondary: hexa(0xFFFFFF, 0.72),
-            text_tertiary: hexa(0xFFFFFF, 0.50),
-            hover: hexa(0xFFFFFF, 0.08),
-            pressed: hexa(0xFFFFFF, 0.12),
-            selection: hexa(0xFFFFFF, 0.11),
-            tab_active: hexa(0xFFFFFF, 0.08),
+            window_bg: hexa(0x05070B, 0.55),
+            titlebar_bg: hexa(0x05070B, 0.0),
+            sidebar_bg: hexa(0x05070B, 0.0),
+            content_bg: hexa(0x03040A, 0.62),
+            address_bg: hexa(0x05070B, 0.0),
+            toolbar_bg: hexa(0x05070B, 0.0),
+            card_bg: hexa(0x0B1220, 0.74),
+            bar_bg: hexa(0x0B1220, 0.0),
+            tile_bg: hexa(GOLD, 0.055),
+            tile_hover: hexa(GOLD, 0.11),
+            border: hexa(GOLD, 0.34),
+            divider: hexa(GOLD, 0.16),
+            text: hexa(0xFFF6DC, 0.97),
+            text_secondary: hexa(0xF4E4BA, 0.76),
+            text_tertiary: hexa(0xE9D9A8, 0.50),
+            hover: hexa(GOLD, 0.12),
+            pressed: hexa(GOLD, 0.20),
+            selection: hexa(GOLD, 0.18),
+            tab_active: hexa(GOLD, 0.10),
             ..Self::dark()
         }
     }
 
     pub fn dark() -> Self {
-        let accent = system_accent().map(|a| a.light2()).unwrap_or(0x60CDFF);
+        // (this edition's own gold, in place of the Windows system accent: black and gold)
+        let accent = GOLD;
         Self {
             dark: true,
             // a neutral wash over Mica: keeps its depth but tames a strongly colored wallpaper
@@ -223,7 +229,7 @@ impl Palette {
             hover: hexa(0xFFFFFF, 0.06),
             pressed: hexa(0xFFFFFF, 0.10),
             selection: hexa(0xFFFFFF, 0.085),
-            selection_border: hexa(accent, 0.55),
+            selection_border: hexa(accent, 0.70),
             tab_active: hexa(0xFFFFFF, 0.06),
             danger: hex(0xFF99A4),
             liquid: false,
