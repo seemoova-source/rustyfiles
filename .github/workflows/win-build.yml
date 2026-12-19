@@ -87,6 +87,12 @@ jobs:
           Run '--settings=about' 25 'shot-about.png'
           Run '--settings=appearance' 25 'shot-appearance.png'
           Run $zip 30 'shot-archive.png'
+          # the same program with one of the shipped themes chosen
+          $cfg2 = Join-Path $env:RUNNER_TEMP 'cfg-ruby'
+          New-Item -ItemType Directory $cfg2 -Force | Out-Null
+          Set-Content -Path "$cfg2\settings.toml" -Value "language = `"ar`"`ntheme_folder = `"ياقوت`"" -Encoding utf8
+          $env:RUSTYFILES_CONFIG_DIR = $cfg2
+          Run $demo 30 'shot-theme-ruby.png'
           Get-ChildItem "$env:GITHUB_WORKSPACE\shot-*.png" | Select-Object Name, Length | Format-Table -AutoSize
       - name: Upload screenshots
         if: always()

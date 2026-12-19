@@ -39,6 +39,42 @@ pub struct Theme {
 
 static CURRENT: RwLock<Option<Arc<Theme>>> = RwLock::new(None);
 
+/// The themes this edition brings with it: the folder's name and its `theme.toml`. They are written
+/// into the themes folder the first time the program starts; a folder that is already there is left as
+/// the user has it.
+pub const SHIPPED: &[(&str, &str)] = &[
+    ("ذهبي ملكي", include_str!("../assets/themes/royal-gold.toml")),
+    ("ياقوت", include_str!("../assets/themes/ruby.toml")),
+    ("زمرد", include_str!("../assets/themes/emerald.toml")),
+    ("كريستال", include_str!("../assets/themes/crystal.toml")),
+    ("ليل", include_str!("../assets/themes/night.toml")),
+    ("نار", include_str!("../assets/themes/fire.toml")),
+    ("فضة", include_str!("../assets/themes/silver.toml")),
+    ("أزرق ملكي", include_str!("../assets/themes/royal-blue.toml")),
+    ("عاجي", include_str!("../assets/themes/ivory.toml")),
+    ("نحاسي", include_str!("../assets/themes/copper.toml")),
+    ("بنفسجي ملكي", include_str!("../assets/themes/royal-violet.toml")),
+    ("زمردي داكن", include_str!("../assets/themes/dark-emerald.toml")),
+    ("ذهبي وردي", include_str!("../assets/themes/rose-gold.toml")),
+    ("حجري", include_str!("../assets/themes/stone.toml")),
+    ("سماوي", include_str!("../assets/themes/sky.toml")),
+];
+
+/// Writes every shipped theme that is not in the themes folder yet.
+pub fn install_shipped() {
+    let Some(dir) = dir() else { return };
+    for &(name, text) in SHIPPED {
+        let folder = dir.join(name);
+        if folder.join("theme.toml").is_file() {
+            continue;
+        }
+        if std::fs::create_dir_all(&folder).is_err() {
+            continue;
+        }
+        let _ = std::fs::write(folder.join("theme.toml"), text);
+    }
+}
+
 /// `<settings folder>\themes`.
 pub fn dir() -> Option<PathBuf> {
     crate::settings::app_dir().map(|d| d.join("themes"))
