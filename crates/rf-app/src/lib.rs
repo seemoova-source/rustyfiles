@@ -42,6 +42,7 @@ mod bench_view;
 mod fast_start;
 mod brand;
 mod exe;
+mod today_view;
 mod ui_font;
 mod settings_transfer;
 mod donate;
