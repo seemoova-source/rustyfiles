@@ -13,7 +13,7 @@ BEGIN
   BEGIN
     BLOCK "041F04B0"
     BEGIN
-      VALUE "FileDescription", "دار الملفات — مدير ملفات عربي سريع"
+      VALUE "FileDescription", "دار الملفات"
       VALUE "CompanyName", "حمدي خالد"
       VALUE "ProductName", "دار الملفات"
       VALUE "FileVersion", "0.1.0"

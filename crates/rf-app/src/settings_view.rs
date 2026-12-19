@@ -6942,7 +6942,7 @@ fn about_wordmark(p: &Palette) -> AnyElement {
         .pb_3()
         .gap_1()
         .child(div().text_lg().font_weight(FontWeight::BOLD).text_color(p.accent).child(crate::brand::NAME_AR))
-        .child(div().text_xs().text_color(p.text_secondary).child("نسخة عربية من برنامج الملفات rustyfiles"))
+        .child(div().text_xs().text_color(p.text_secondary).child("نسخة عربية من rustyfiles"))
         .into_any_element()
 }
 
