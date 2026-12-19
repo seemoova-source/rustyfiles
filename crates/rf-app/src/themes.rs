@@ -169,6 +169,15 @@ fn rank(ext: &str) -> usize {
 }
 
 /// `[dark]` and `[light]` of a `theme.toml`. Pure.
+/// The accent colour of the theme in the folder `name`, for the gallery's swatch: `None` when the
+/// folder has no theme a gallery can show.
+pub fn accent_of(name: &str) -> Option<Hsla> {
+    let path = dir()?.join(name).join("theme.toml");
+    let text = std::fs::read_to_string(path).ok()?;
+    let (dark, light) = parse_colors(&text).ok()?;
+    dark.iter().chain(light.iter()).find(|(k, _)| k == "accent").map(|(_, c)| *c)
+}
+
 pub fn parse_colors(text: &str) -> Result<(Vec<(String, Hsla)>, Vec<(String, Hsla)>), String> {
     let table: toml::Table = text.parse().map_err(|e: toml::de::Error| e.to_string())?;
     let part = |key: &str| -> Vec<(String, Hsla)> {

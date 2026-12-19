@@ -3437,6 +3437,45 @@ fn cursor_blur_card(p: &Palette, s: &Settings, cx: &mut App) -> AnyElement {
         .into_any_element()
 }
 
+/// The themes in the themes folder as a grid of swatches: each square is the theme's own dark
+/// background with its accent as a lit dot, and a click makes it the theme (`theme_folder`).
+fn theme_gallery(p: &Palette, current: &str) -> AnyElement {
+    let names = crate::themes::list();
+    if names.is_empty() {
+        return div().text_xs().text_color(p.text_secondary).child("لسه مفيش ثيمات في الفولدر.").into_any_element();
+    }
+    let mut grid = h_flex().flex_wrap().gap_2();
+    for name in names {
+        let accent = crate::themes::accent_of(&name).unwrap_or(p.accent);
+        let selected = name == current;
+        let n = name.clone();
+        grid = grid.child(
+            div()
+                .id(SharedString::from(format!("theme-swatch-{name}")))
+                .w(px(132.))
+                .p_2()
+                .rounded(theme::radius_sm())
+                .bg(p.card_bg)
+                .border_1()
+                .border_color(if selected { accent } else { p.border })
+                .cursor_pointer()
+                .hover(|d| d.bg(p.pressed))
+                .on_click(move |_, _, cx| {
+                    let n = n.clone();
+                    settings::update(cx, |s| s.theme_folder = n);
+                })
+                .child(
+                    h_flex()
+                        .gap_2()
+                        .items_center()
+                        .child(div().size(px(14.)).rounded(px(7.)).bg(accent))
+                        .child(div().text_xs().text_color(p.text).truncate().child(name.clone())),
+                ),
+        );
+    }
+    grid.into_any_element()
+}
+
 fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     let mut v: Vec<(AppearanceGroup, AnyElement)> = vec![
         (ag(AppearanceGroup::Theme), card(
@@ -3914,6 +3953,14 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 })
                 .collect()
         }),
+    )));
+    // the themes this edition brings, as a gallery of swatches: a click is the choice
+    v.push((ag(AppearanceGroup::Theme), card(
+        p,
+        L::Palette,
+        "معرض الثيمات",
+        Some("اختر ثيم من غير ما تفتح فولدرات. الضوء اللي على كل مربع هو أكسنت الثيم."),
+        theme_gallery(p, &s.theme_folder),
     )));
     v.push((ag(AppearanceGroup::Theme), link_row(p, "open-themes", L::FolderOpen, t!("Tema klasörlerini aç"), None, |_, _| {
         if let Some(d) = crate::themes::dir() {
