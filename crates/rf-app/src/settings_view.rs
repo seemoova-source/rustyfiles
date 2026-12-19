@@ -958,11 +958,9 @@ pub(crate) fn card_body_marked(p: &Palette, icon: L, title: SharedString, experi
 
 pub(crate) fn shell(p: &Palette) -> Div {
     // (a hologram: every card floats over the black with a soft gold light under it)
-    let mut d = v_flex().w_full().rounded(theme::RADIUS).bg(p.hover).border_1().border_color(p.border);
-    d.style().box_shadow = Some(vec![
-        BoxShadow::new(px(0.), px(6.), Hsla { a: 0.16, ..p.accent }).blur_radius(px(18.)),
-        BoxShadow::new(px(0.), px(1.), Hsla { a: 0.55, ..p.accent }).blur_radius(px(2.)),
-    ]);
+    let mut d = v_flex().w_full().rounded(theme::RADIUS).bg(p.card_bg).border_1().border_color(p.border);
+    // (one soft light under the panel, not a second border: gold text on gold was unreadable)
+    d.style().box_shadow = Some(vec![BoxShadow::new(px(0.), px(10.), Hsla { a: 0.10, ..p.accent }).blur_radius(px(26.))]);
     d
 }
 
