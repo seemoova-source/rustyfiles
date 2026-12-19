@@ -14,13 +14,12 @@ use crate::gpui_platform_windows;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "lowercase")]
 pub enum ThemePref {
-    /// (this edition opens black and gold: `Black` with the gold accent)
-    #[default]
-    Black,
+    System,
     Light,
     Dark,
     /// Pure black for OLED screens: black surfaces, white text, no see-through material (issue 45: "A true black background
-    /// (#000000). Pure white text (#FFFFFF)").
+    /// (#000000). Pure white text (#FFFFFF)"). This edition's own look, a hologram, is this one, and it opens with it.
+    #[default]
     Black,
 }
 
