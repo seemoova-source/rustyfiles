@@ -1,0 +1,45 @@
+name: Win Build
+
+# Builds the Windows x64 program of the Arabic edition of Files and uploads the
+# files a portable build needs. Run by hand: Actions > Win Build > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label written into the artifact name"
+        required: false
+        default: "1.3.1-ar.1"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: win-x64
+      - name: Build
+        run: cargo build --release --locked -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
+      - name: Collect files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory publish | Out-Null
+          $a = 'target/release'
+          foreach ($f in @('rustyfiles.exe','directlook.exe','rustyfiles-shellguard.exe','rustyfiles-elevated.exe','rustyfiles-launcher.exe','rustyfiles_dialog.dll','LICENSE')) {
+            if (Test-Path "$a/$f") { Copy-Item "$a/$f" publish }
+          }
+          Get-ChildItem publish | Select-Object Name, Length | Format-Table -AutoSize
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: win-x64
+          path: publish
+          if-no-files-found: error
+          retention-days: 7
