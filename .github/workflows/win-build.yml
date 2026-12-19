@@ -27,7 +27,7 @@ jobs:
         with:
           shared-key: win-x64
       - name: Build
-        run: cargo build --release --locked -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
+        run: cargo build --release -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
       - name: Collect files
         shell: pwsh
         run: |
