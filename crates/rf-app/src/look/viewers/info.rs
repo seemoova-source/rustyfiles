@@ -354,6 +354,25 @@ impl Render for InfoView {
                 lines.push(line(&p, t!("Değiştirme"), format::datetime(e.modified_ms)));
             }
         }
+        // the file's own dates, told as a short story rather than a row of numbers
+        if let Some(e) = &self.entry {
+            let born = if e.created_ms != 0 { e.created_ms } else { e.modified_ms };
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |d| d.as_millis() as i64);
+            if born != 0 {
+                lines.push(line(&p, t!("Dosyanın hikâyesi"), String::new()));
+                lines.push(line(&p, t!("Doğuş"), format::datetime(born)));
+                let days = (now - born).max(0) / 86_400_000;
+                lines.push(line(&p, t!("Yaşı"), format!("{days}")));
+            }
+            if let Ok(meta) = std::fs::metadata(&self.path)
+                && let Ok(seen) = meta.accessed()
+                && let Ok(since) = seen.duration_since(std::time::UNIX_EPOCH)
+            {
+                lines.push(line(&p, t!("Son açılış"), format::datetime(since.as_millis() as i64)));
+            }
+        }
         h_flex()
             .size_full()
             .p_5()

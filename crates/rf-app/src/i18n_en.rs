@@ -3581,5 +3581,9 @@ pub const EN: &[(&str, &str)] = &[
     // Restart and shut down without asking first (issue 3196)
     ("Yeniden başlat ve kapat sormadan çalışsın", "Restart and shut down without asking first"),
     ("Başlat panelinin ya da Dock menüsünün güç menüsünde Yeniden başlat ya da Kapat seçilince onay adımı atlanır", "Skip the confirmation step when choosing Restart or Shut down in the power menu of the Start panel or Dock menu"),
+    ("Doğuş", "Born"),
+    ("Son açılış", "Last opened"),
+    ("Yaşı", "Age"),
+    ("Dosyanın hikâyesi", "The file's story"),
 ];
 

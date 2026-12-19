@@ -3480,6 +3480,13 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     let mut v: Vec<(AppearanceGroup, AnyElement)> = vec![
         (ag(AppearanceGroup::Theme), card(
             p,
+            L::Palette,
+            "معرض الثيمات",
+            Some("اختر ثيم من غير ما تفتح فولدرات. النقطة الملوّنة هي أكسنت الثيم."),
+            theme_gallery(p, &s.theme_folder),
+        )),
+        (ag(AppearanceGroup::Theme), card(
+            p,
             L::SunMoon,
             "شكل الحواف",
             Some("استدارة اللوحات والكروت والتابات: حاد، مقوّس، مستدير، أو دائري."),
@@ -3953,14 +3960,6 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 })
                 .collect()
         }),
-    )));
-    // the themes this edition brings, as a gallery of swatches: a click is the choice
-    v.push((ag(AppearanceGroup::Theme), card(
-        p,
-        L::Palette,
-        "معرض الثيمات",
-        Some("اختر ثيم من غير ما تفتح فولدرات. الضوء اللي على كل مربع هو أكسنت الثيم."),
-        theme_gallery(p, &s.theme_folder),
     )));
     v.push((ag(AppearanceGroup::Theme), link_row(p, "open-themes", L::FolderOpen, t!("Tema klasörlerini aç"), None, |_, _| {
         if let Some(d) = crate::themes::dir() {
