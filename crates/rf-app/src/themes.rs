@@ -58,6 +58,12 @@ pub const SHIPPED: &[(&str, &str)] = &[
     ("ذهبي وردي", include_str!("../assets/themes/rose-gold.toml")),
     ("حجري", include_str!("../assets/themes/stone.toml")),
     ("سماوي", include_str!("../assets/themes/sky.toml")),
+    // (from the worlds of Hamdy Khaled's novels)
+    ("وادي السراج", include_str!("../assets/themes/wadi-al-siraj.toml")),
+    ("قاتل الخلود", include_str!("../assets/themes/qatil-al-khulud.toml")),
+    ("نوح والهدهد", include_str!("../assets/themes/noah-wal-hudhud.toml")),
+    ("أغنية الأثير", include_str!("../assets/themes/aghniyat-al-athir.toml")),
+    ("مملكة ما وراء الزمان", include_str!("../assets/themes/mamlakat-ma-wara.toml")),
 ];
 
 /// Writes every shipped theme that is not in the themes folder yet.
